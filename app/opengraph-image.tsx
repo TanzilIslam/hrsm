@@ -36,7 +36,15 @@ export default function OpengraphImage() {
             strokeLinecap="round"
           />
         </svg>
-        <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: 2 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            fontSize: 44,
+            fontWeight: 800,
+            letterSpacing: 2,
+          }}
+        >
           {site.name}
           <span
             style={{
