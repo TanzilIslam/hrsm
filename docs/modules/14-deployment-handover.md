@@ -59,3 +59,13 @@ Still to do before calling the project handed over:
 The Vercel address changed to **https://hrsm-bd.vercel.app** (the old hrsm-mu address now returns 404). `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` in Vercel production were updated to the new address and the site was redeployed, so admin sign-in, canonical links, and the sitemap use it. Whenever the address changes again, update those two variables and redeploy.
 
 At HRSM's request the demo content (`pnpm db:seed-demo`) was also loaded into the **production** database, so the live site shows eight projects with photos, photos on all services, four blog posts, and seven sample inquiries. All of it is invented. Before launch, delete the demo projects, posts, inquiries, and images in the admin and replace the team, client, and testimonial text in `content/*.ts`.
+
+### Update: company details and logo from the client's ID card
+
+From a photo of an HRSM employee ID card (only the company information was used, not the employee's name or photo):
+
+- Company name **HRSM Engineering Ltd.** (site title, footer, social card, structured data).
+- Address: House 85, Road 07, Sector 04, Uttara, Dhaka 1230. Mobile +880 1347-136653. Email hrsmengineeringltd@gmail.com. Website hrsmengineeringltd.com (stored in `lib/site.ts` as `website`; the site URL variables still use the Vercel address until the domain is connected).
+- WhatsApp button now uses the same mobile number. Confirm it is on WhatsApp.
+- Office hours were not on the card and are still a placeholder.
+- Logo: a gear mark modelled on the card's gear logo, redrawn in the site colors (navy gear with an orange ring; orange gear with a white ring on dark backgrounds), plus an "Engineering Ltd." line under HRSM. It is used in the header, footer, admin, login page, favicon (`app/icon.svg`), and social card. This is our interpretation, not HRSM's official file. When HRSM sends the original logo, replace `components/site/logo-mark.tsx` (and `app/icon.svg`).

@@ -5,7 +5,7 @@ import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { site } from "@/lib/site"
 import { absoluteUrl } from "@/lib/site-url"
 
-// Placeholder contact details come from lib/site.ts; confirm them before launch.
+// Contact details come from lib/site.ts (taken from HRSM's ID card).
 const organization = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
@@ -16,7 +16,9 @@ const organization = {
   email: site.contact.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.contact.address,
+    streetAddress: site.contact.street,
+    addressLocality: site.contact.city,
+    postalCode: site.contact.postalCode,
     addressCountry: "BD",
   },
   areaServed: "BD",

@@ -1,21 +1,27 @@
-// Single source for company details. Values marked "placeholder" are swapped
-// for real data when HRSM supplies it.
+// Single source for company details. Name, address, phone, email, and website
+// come from HRSM's employee ID card. Values marked "placeholder" are still to
+// be confirmed with HRSM.
 export const site = {
   name: "HRSM",
-  fullName: "HRSM Construction",
+  fullName: "HRSM Engineering Ltd.",
+  website: "https://hrsmengineeringltd.com",
   tagline: "Building The Future With Excellence",
   description:
     "HRSM is a construction and engineering company in Bangladesh delivering residential, commercial, industrial, and infrastructure projects.",
   contact: {
-    // placeholder
-    address: "House 00, Road 00, Dhaka, Bangladesh",
-    phone: "+880 1700-000000",
-    email: "info@hrsm.example",
+    street: "House 85, Road 07, Sector 04, Uttara",
+    city: "Dhaka",
+    postalCode: "1230",
+    address: "House 85, Road 07, Sector 04, Uttara, Dhaka 1230, Bangladesh",
+    phone: "+880 1347-136653",
+    email: "hrsmengineeringltd@gmail.com",
+    // placeholder: office hours were not on the ID card
     hours: "Sat – Thu, 9:00 AM – 6:00 PM",
-    // WhatsApp number in international format, digits only (placeholder)
-    whatsapp: "8801700000000",
-    // Text for the Google Maps embed on the contact page (placeholder)
-    mapQuery: "Dhaka, Bangladesh",
+    // WhatsApp number in international format, digits only. Same number as the
+    // mobile on the ID card; confirm it is on WhatsApp.
+    whatsapp: "8801347136653",
+    // Text for the Google Maps embed on the contact page
+    mapQuery: "House 85, Road 7, Sector 4, Uttara, Dhaka 1230, Bangladesh",
   },
   // Homepage hero. The poster is a photo (DEMO: Unsplash). Add a short, compressed
   // MP4 as `video` (for example in public/videos) and it fades in over the
