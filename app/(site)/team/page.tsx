@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 
 import { CtaBand, PageHero, Section } from "@/components/site/sections"
 import { teamGroups, type TeamMember } from "@/content/team"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/team" },
+export const metadata: Metadata = pageMetadata({
   title: "Our Team",
   description: "Meet the leadership, engineers, and project teams behind HRSM.",
-}
+  path: "/team",
+})
 
 function initials(name: string) {
   return (

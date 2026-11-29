@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import {
   ClockIcon,
   MailIcon,
@@ -12,12 +13,12 @@ import { PageHero, Section } from "@/components/site/sections"
 import { getPublishedServices } from "@/lib/queries/services"
 import { site } from "@/lib/site"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/contact" },
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description:
     "Tell HRSM about your project. Send an inquiry, call, or message us on WhatsApp.",
-}
+  path: "/contact",
+})
 
 const detailClass = "flex gap-4"
 const iconClass =

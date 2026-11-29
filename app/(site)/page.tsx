@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
@@ -23,7 +24,12 @@ import { serviceIcons, toIconKey } from "@/lib/service-icons"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = { alternates: { canonical: "/" } }
+export const metadata: Metadata = pageMetadata({
+  title: `${site.fullName} | ${site.tagline}`,
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+})
 
 export default async function HomePage() {
   const [services, projects] = await Promise.all([

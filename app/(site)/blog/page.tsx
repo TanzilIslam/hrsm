@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
@@ -8,12 +9,12 @@ import { EmptyState, PageHero, Section } from "@/components/site/sections"
 import { buttonVariants } from "@/components/ui/button"
 import { getPublishedPosts } from "@/lib/queries/posts"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog" },
+export const metadata: Metadata = pageMetadata({
   title: "News & Blog",
   description:
     "Company news, project updates, and construction industry insights from HRSM.",
-}
+  path: "/blog",
+})
 
 const href = (page: number) => (page > 1 ? `/blog?page=${page}` : "/blog")
 

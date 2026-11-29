@@ -71,7 +71,7 @@ About, Team, Clients, and the legal pages read from `content/*.ts` (plain typed 
 
 ## SEO
 
-Base URL comes from `lib/site-url.ts` (`NEXT_PUBLIC_SITE_URL`). Every public page sets `alternates.canonical`; detail pages use `openGraphFor()` (`lib/seo.ts`) because page-level `openGraph` replaces the root one. Add new public routes to `app/sitemap.ts`. JSON-LD helpers are in `components/site/json-ld.tsx`.
+Base URL comes from `lib/site-url.ts` (`NEXT_PUBLIC_SITE_URL`). Every public page sets its metadata with `pageMetadata({ title, description, path, image?, type? })` from `lib/seo.ts`, which produces the title, description, canonical, full Open Graph set (`og:title`, `og:description`, `og:url`, `og:image`, `og:type`, `og:site_name`, `og:locale`), and Twitter card in one call (page-level `openGraph` replaces the root one, so never set it by hand). Pass a cover image for detail pages; otherwise the generated brand card is used. Add new public routes to `app/sitemap.ts`. JSON-LD helpers are in `components/site/json-ld.tsx`.
 
 ## Hardening notes
 

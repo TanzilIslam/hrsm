@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -25,7 +26,6 @@ import {
   getPublishedProjectBySlug,
   getRelatedProjects,
 } from "@/lib/queries/projects"
-import { openGraphFor } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -43,16 +43,12 @@ function formatDate(d: string | null) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getPublishedProjectBySlug((await params).slug)
   if (!project) return { title: "Project not found" }
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.description,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: openGraphFor({
-      title: project.name,
-      description: project.description,
-      image: project.coverImage,
-    }),
-  }
+    path: `/projects/${project.slug}`,
+    image: project.coverImage,
+  })
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

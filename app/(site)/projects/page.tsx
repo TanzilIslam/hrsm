@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { redirect } from "next/navigation"
 import Link from "next/link"
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react"
@@ -16,12 +17,12 @@ import { getPublishedProjects } from "@/lib/queries/projects"
 import { cn } from "@/lib/utils"
 import { projectStatuses } from "@/lib/validation/project"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/projects" },
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
     "Completed, ongoing, and upcoming construction projects by HRSM.",
-}
+  path: "/projects",
+})
 
 const tabs = [
   { value: "all", label: "All Projects" },

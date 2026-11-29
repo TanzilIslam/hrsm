@@ -46,3 +46,7 @@ To finish after launch:
 - Run Google's Rich Results Test on a project, service, and post page. It cannot be run against localhost.
 - The privacy policy already mentions analytics cookies. Add a cookie banner only if HRSM wants one.
 - Target keywords from the PRD (Construction Company in Bangladesh, Civil Engineering Company, and so on) should appear naturally in the real page copy, not just the placeholders.
+
+### Update: Open Graph on every public page
+
+All public pages now build their metadata through `pageMetadata()` in `lib/seo.ts` (home, About, Services, service pages, Projects, project pages, Team, Clients, Blog, blog posts, Contact, Privacy, Terms). Each page outputs the complete set: `og:title`, `og:description`, `og:url`, `og:image`, `og:type` (`article` for posts), `og:site_name`, `og:locale`, plus `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`, and the canonical link. Titles read "Page | HRSM". Service, project, and post pages use their cover image; About uses the company photo; all other pages use the generated brand card (`app/opengraph-image.tsx`). Admin pages stay `noindex`. Checked on all 13 public page types in the running app. To preview how a link looks, paste a live address into Facebook's Sharing Debugger or LinkedIn's Post Inspector after deploying.

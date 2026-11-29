@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { headers } from "next/headers"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,7 +17,6 @@ import {
 } from "@/components/site/sections"
 import { formatPostDate } from "@/lib/post-ui"
 import { getPublishedPostBySlug, getRecentPosts } from "@/lib/queries/posts"
-import { openGraphFor } from "@/lib/seo"
 import { site } from "@/lib/site"
 import { absoluteUrl } from "@/lib/site-url"
 
@@ -25,18 +25,14 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedPostBySlug((await params).slug)
   if (!post) return { title: "Post not found" }
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: openGraphFor({
-      title: post.title,
-      description: post.excerpt,
-      image: post.coverImage,
-      type: "article",
-      publishedTime: post.publishedAt?.toISOString(),
-    }),
-  }
+    path: `/blog/${post.slug}`,
+    image: post.coverImage,
+    type: "article",
+    publishedTime: post.publishedAt?.toISOString(),
+  })
 }
 
 export default async function BlogPostPage({ params }: Props) {

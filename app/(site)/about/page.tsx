@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2Icon } from "lucide-react"
@@ -21,11 +22,12 @@ import {
 } from "@/content/about"
 import { site } from "@/lib/site"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: `Learn about ${site.fullName}: our story, mission, values, strengths, and certifications.`,
-}
+  path: "/about",
+  image: aboutIntro.image?.url,
+})
 
 export default function AboutPage() {
   return (

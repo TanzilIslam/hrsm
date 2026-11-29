@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -8,7 +9,6 @@ import { buttonVariants } from "@/components/ui/button"
 import { JsonLd, breadcrumbJsonLd } from "@/components/site/json-ld"
 import { CtaBand, PageHero, Section } from "@/components/site/sections"
 import { getPublishedServiceBySlug } from "@/lib/queries/services"
-import { openGraphFor } from "@/lib/seo"
 import { serviceIcons, toIconKey } from "@/lib/service-icons"
 import { cn } from "@/lib/utils"
 
@@ -17,16 +17,12 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getPublishedServiceBySlug((await params).slug)
   if (!service) return { title: "Service not found" }
-  return {
+  return pageMetadata({
     title: service.title,
     description: service.shortDescription,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: openGraphFor({
-      title: service.title,
-      description: service.shortDescription,
-      image: service.image,
-    }),
-  }
+    path: `/services/${service.slug}`,
+    image: service.image,
+  })
 }
 
 export default async function ServiceDetailPage({ params }: Props) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
@@ -12,12 +13,12 @@ import {
 import { getPublishedServices } from "@/lib/queries/services"
 import { serviceIcons, toIconKey } from "@/lib/service-icons"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services" },
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Construction and engineering services by HRSM: building, civil, industrial, road, interior and exterior, structural, project management, and renovation.",
-}
+  path: "/services",
+})
 
 export default async function ServicesPage() {
   const items = await getPublishedServices()

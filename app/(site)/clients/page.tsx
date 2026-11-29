@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 
 import { TestimonialCard } from "@/components/site/testimonial-card"
@@ -15,11 +16,11 @@ import {
   type Organization,
 } from "@/content/clients"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/clients" },
+export const metadata: Metadata = pageMetadata({
   title: "Clients & Partners",
   description: "Organizations that trust HRSM, and the partners we work with.",
-}
+  path: "/clients",
+})
 
 function OrgGrid({ items, label }: { items: Organization[]; label: string }) {
   return (
